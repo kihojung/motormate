@@ -6,4 +6,5 @@ target/
 *.war
 *.log
 *_dump.txt
+*_preview.png
 src/main/resources/db.properties
