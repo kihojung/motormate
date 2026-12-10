@@ -1,5 +1,23 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<%@ page import="java.io.File, java.util.ArrayList, java.util.List" %>
 <%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
+<%@ taglib prefix="fn" uri="http://java.sun.com/jsp/jstl/functions" %>
+<%
+    List<String> serverImages = new ArrayList<String>();
+    String[] imgFolders = {"/assets/img/hero", "/assets/img/product", "/assets/img/legacy"};
+    for (String folder : imgFolders) {
+        String realPath = application.getRealPath(folder);
+        if (realPath != null) {
+            File[] files = new File(realPath).listFiles();
+            if (files != null) {
+                for (File f : files) {
+                    if (f.isFile()) serverImages.add(folder + "/" + f.getName());
+                }
+            }
+        }
+    }
+    request.setAttribute("serverImages", serverImages);
+%>
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -35,7 +53,23 @@
                     <c:forEach var="item" items="${contentList}">
                         <div class="form-group">
                             <label class="form-label">${item.label} <small style="color:var(--text-muted);">(${item.key})</small></label>
-                            <textarea name="c_${item.key}" rows="3" class="form-control ${item.key eq 'company_greeting' or item.key eq 'tech_overview_body' ? 'cms-editor' : ''}">${item.val}</textarea>
+                            <c:choose>
+                                <c:when test="${fn:startsWith(item.key, 'hero_img_')}">
+                                    <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                                        <input type="text" id="input_${item.key}" name="c_${item.key}" class="form-control" style="flex:1; min-width:260px;" value="${item.val}">
+                                        <select class="form-control" style="width:280px;" onchange="if(this.value){ document.getElementById('input_${item.key}').value=this.value; document.getElementById('prev_${item.key}').src='${pageContext.request.contextPath}'+this.value; }">
+                                            <option value="">-- 서버 이미지 폴더에서 선택 --</option>
+                                            <c:forEach var="img" items="${serverImages}">
+                                                <option value="${img}" ${item.val eq img ? 'selected' : ''}>${img}</option>
+                                            </c:forEach>
+                                        </select>
+                                        <img id="prev_${item.key}" src="${pageContext.request.contextPath}${item.val}" onerror="this.style.opacity='0.2';" style="width:68px; height:48px; object-fit:cover; border-radius:6px; border:1px solid var(--border-glass);">
+                                    </div>
+                                </c:when>
+                                <c:otherwise>
+                                    <textarea name="c_${item.key}" rows="3" class="form-control ${item.key eq 'company_greeting' or item.key eq 'company_history' or item.key eq 'tech_overview_body' ? 'cms-editor' : ''}">${item.val}</textarea>
+                                </c:otherwise>
+                            </c:choose>
                         </div>
                     </c:forEach>
                     <button type="submit" class="btn btn-primary btn-lg">변경사항 저장 및 홈페이지 즉시 반영</button>

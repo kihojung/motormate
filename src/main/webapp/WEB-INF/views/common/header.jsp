@@ -2,7 +2,7 @@
 <header class="gnb">
     <div class="container gnb-inner">
         <a href="${pageContext.request.contextPath}/main" class="logo">
-            <span>⚡</span>
+            <span style="background:rgba(248, 250, 252, 0.92); padding:4px 10px; border-radius:8px; box-shadow:0 2px 8px rgba(56, 189, 248, 0.25); display:inline-flex; align-items:center;"><img src="${pageContext.request.contextPath}/assets/img/logo_mtm.png" alt="MTM" style="height:26px; width:auto;"></span>
             <span>MOTORMATE</span>
         </a>
         <ul class="nav-menu">
