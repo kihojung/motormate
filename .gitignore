@@ -3,6 +3,7 @@ target/
 .project
 .settings/
 .vscode/
-.idea/
-*.iml
+*.war
+*.log
+*_dump.txt
 src/main/resources/db.properties
