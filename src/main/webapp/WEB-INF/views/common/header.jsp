@@ -7,8 +7,7 @@
         </a>
         <ul class="nav-menu">
             <li><a href="${pageContext.request.contextPath}/company" class="${param.active eq 'company' ? 'active' : ''}">회사소개</a></li>
-            <li><a href="${pageContext.request.contextPath}/tech" class="${param.active eq 'tech' ? 'active' : ''}">기술개요</a></li>
-            <li><a href="${pageContext.request.contextPath}/product?tab=overview" class="${param.active eq 'product' ? 'active' : ''}">제품소개</a></li>
+            <li><a href="${pageContext.request.contextPath}/tech" class="${param.active eq 'product' ? 'active' : ''}">제품소개</a></li>
             <li><a href="${pageContext.request.contextPath}/cases" class="${param.active eq 'cases' ? 'active' : ''}">적용사례</a></li>
             <li><a href="${pageContext.request.contextPath}/board?cat=NOTICE" class="${param.active eq 'board' ? 'active' : ''}">자료실/공지</a></li>
             <li><a href="${pageContext.request.contextPath}/inquiry?type=BUY" class="${param.active eq 'inquiry' ? 'active' : ''}">고객상담</a></li>

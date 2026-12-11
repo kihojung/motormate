@@ -14,7 +14,7 @@
     <section class="sub-hero">
         <div class="container">
             <span class="pill-badge">BOARD & ARCHIVE</span>
-            <h1>${boardTitle}</h1>
+            <h1><c:choose><c:when test="${param.type eq 'data' or param.type eq 'tech' or param.type eq 'pds' or param.board eq 'data' or param.board eq 'tech'}">기술자료</c:when><c:when test="${param.type eq 'catalog' or param.board eq 'catalog'}">카다로그</c:when><c:otherwise>${boardTitle}</c:otherwise></c:choose></h1>
             <p>(주)모터메이트의 최신 소식과 제품 기술자료·카다로그를 확인하실 수 있습니다.</p>
         </div>
     </section>

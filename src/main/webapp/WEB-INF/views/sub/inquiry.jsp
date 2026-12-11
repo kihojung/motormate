@@ -61,7 +61,33 @@
                         <label class="form-label">${inquiryType eq 'AS' ? '설치 현장, 증상 및 에러코드' : '전동기 용량(kW), 수량 및 문의사항'} <span class="req">*</span></label>
                         <textarea name="message" rows="5" class="form-control" required></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-lg btn-block">${inquiryType eq 'AS' ? 'A/S 접수하기' : '견적 · 구매상담 신청'}</button>
+                    
+<%
+  int capA = (int)(Math.random() * 8) + 2;
+  int capB = (int)(Math.random() * 8) + 1;
+  session.setAttribute("MM_CAPTCHA_ANSWER", String.valueOf(capA + capB));
+  session.setAttribute("MM_FORM_OPEN_TIME", System.currentTimeMillis());
+%>
+<!-- 자동등록방지(Honeypot + 보안숫자) -->
+<div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
+  <label for="hp_homepage">홈페이지 주소(비워두세요)</label>
+  <input type="text" id="hp_homepage" name="hp_homepage" tabindex="-1" autocomplete="off" value="">
+</div>
+<div class="form-group captcha-box" style="margin:18px 0 22px; padding:16px 18px; background:rgba(15,23,42,0.65); border:1px solid rgba(56,189,248,0.28); border-radius:10px;">
+  <label for="captchaInput" style="display:block; font-weight:700; color:#38BDF8; margin-bottom:8px; font-size:0.95rem;">
+    자동등록방지 보안확인 <span style="color:#F59E0B;">*</span>
+  </label>
+  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+    <span style="display:inline-block; padding:8px 16px; background:#0F172A; border:1px solid rgba(148,163,184,0.3); border-radius:8px; font-size:1.05rem; font-weight:800; color:#F8FAFC; letter-spacing:0.06em; user-select:none;">
+      <%= capA %> + <%= capB %> = ?
+    </span>
+    <input type="number" id="captchaInput" name="captchaInput" required placeholder="정답 숫자 입력"
+      style="width:150px; padding:9px 12px; border-radius:8px; border:1px solid rgba(148,163,184,0.35); background:#1E293B; color:#F8FAFC; font-size:0.95rem;">
+    <span style="font-size:0.84rem; color:#94A3B8;">스팸 및 자동등록(Bot) 방지를 위해 계산 결과를 입력해 주세요.</span>
+  </div>
+</div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">${inquiryType eq 'AS' ? 'A/S 접수하기' : '견적 · 구매상담 신청'}</button>
                 </form>
             </div>
             <div class="glass-panel">

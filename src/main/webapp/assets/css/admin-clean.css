@@ -1,0 +1,209 @@
+/* MOTORMATE Admin Clean Dark Theme */
+:root {
+  --adm-bg: #0B1120;
+  --adm-surface: #111827;
+  --adm-card: rgba(15, 23, 42, 0.82);
+  --adm-border: rgba(148, 163, 184, 0.2);
+  --adm-accent: #38BDF8;
+  --adm-primary: #2563EB;
+  --adm-primary-hover: #1D4ED8;
+  --adm-danger: #EF4444;
+  --adm-text: #F1F5F9;
+  --adm-muted: #94A3B8;
+}
+
+body {
+  background: var(--adm-bg) !important;
+  color: var(--adm-text) !important;
+  font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 컨테이너 및 카드 정돈 */
+.admin-wrap, .admin-container, .container, main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  box-sizing: border-box;
+}
+
+.card, .admin-card, .panel, .box, section {
+  background: var(--adm-card) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 12px !important;
+  padding: 22px 24px !important;
+  margin-bottom: 20px !important;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+}
+
+/* 제목 및 상단 네비게이션 */
+h1, h2, h3 {
+  color: #F8FAFC !important;
+  letter-spacing: -0.02em;
+  margin-top: 0;
+}
+h1 { font-size: 1.55rem; margin-bottom: 16px; }
+h2 { font-size: 1.25rem; color: var(--adm-accent) !important; margin-bottom: 14px; }
+h3 { font-size: 1.05rem; margin-bottom: 10px; }
+
+/* 탭 / 메뉴 버튼 그룹 */
+.admin-nav, .tab-menu, .nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 22px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--adm-border);
+}
+.admin-nav a, .tab-menu a, .nav-tabs a {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.75);
+  border: 1px solid var(--adm-border);
+  color: #CBD5E1 !important;
+  text-decoration: none !important;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.admin-nav a:hover, .tab-menu a:hover, .nav-tabs a:hover {
+  border-color: var(--adm-accent);
+  color: #FFFFFF !important;
+}
+.admin-nav a.active, .tab-menu a.active, .nav-tabs a.active {
+  background: var(--adm-primary) !important;
+  border-color: var(--adm-primary) !important;
+  color: #FFFFFF !important;
+}
+
+/* 테이블 가독성 및 정렬 통일 */
+table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: rgba(15, 23, 42, 0.5) !important;
+  border: 1px solid var(--adm-border) !important;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 0.91rem;
+  margin: 12px 0;
+}
+table thead th, table th {
+  background: rgba(30, 58, 138, 0.45) !important;
+  color: #F8FAFC !important;
+  font-weight: 700;
+  padding: 11px 12px !important;
+  border: 1px solid var(--adm-border) !important;
+  text-align: center;
+  white-space: nowrap;
+}
+table tbody td, table td {
+  padding: 10px 12px !important;
+  border: 1px solid rgba(148, 163, 184, 0.15) !important;
+  color: #E2E8F0 !important;
+  vertical-align: middle;
+}
+table tbody tr:hover {
+  background: rgba(56, 189, 248, 0.06) !important;
+}
+
+/* 폼 입력 요소 통일 */
+input[type="text"], input[type="password"], input[type="email"],
+input[type="number"], input[type="url"], select, textarea {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(148, 163, 184, 0.35) !important;
+  border-radius: 8px !important;
+  padding: 9px 12px !important;
+  font-size: 0.93rem !important;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+textarea {
+  width: 100% !important;
+  min-height: 160px;
+  line-height: 1.6;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none !important;
+  border-color: var(--adm-accent) !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+}
+
+/* 버튼 스타일 통일 */
+button, input[type="submit"], input[type="button"], .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(56, 189, 248, 0.35) !important;
+  background: var(--adm-primary) !important;
+  color: #FFFFFF !important;
+  font-size: 0.9rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  text-decoration: none !important;
+  transition: background 0.15s ease;
+}
+button:hover, input[type="submit"]:hover, .btn:hover {
+  background: var(--adm-primary-hover) !important;
+}
+.btn-danger, button.delete, .btn-del {
+  background: var(--adm-danger) !important;
+  border-color: var(--adm-danger) !important;
+}
+.btn-secondary, .btn-cancel {
+  background: #334155 !important;
+  border-color: #475569 !important;
+}
+
+/* 링크 색상 */
+a { color: #7DD3FC; }
+a:hover { color: #BAE6FD; }
+
+
+/* === 버튼 크기 및 정렬 규격화 === */
+button, input[type="submit"], input[type="button"], a.btn, .btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 36px !important;
+  min-width: 76px !important;
+  padding: 0 14px !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  box-sizing: border-box !important;
+  vertical-align: middle !important;
+  font-size: 0.88rem !important;
+}
+
+/* 테이블 내부 액션 버튼 (수정/삭제 등) 컴팩트 규격 통일 */
+table button, table input[type="submit"], table input[type="button"], table a.btn, table .btn {
+  height: 30px !important;
+  min-width: 58px !important;
+  padding: 0 10px !important;
+  font-size: 0.82rem !important;
+}
+
+/* 테이블 내 버튼이 여러 개일 때 간격 정렬 */
+table td form {
+  display: inline-block !important;
+  margin: 0 2px !important;
+}
+
+/* 삭제 계열 버튼 색상 통일 */
+.btn-danger, .btn-del, button.delete,
+button[onclick*="del" i], button[onclick*="remove" i],
+a[href*="del" i].btn, a[onclick*="del" i].btn {
+  background: #DC2626 !important;
+  border-color: #EF4444 !important;
+  color: #FFFFFF !important;
+}
+.btn-danger:hover, .btn-del:hover, button.delete:hover,
+button[onclick*="del" i]:hover, button[onclick*="remove" i]:hover {
+  background: #B91C1C !important;
+}
