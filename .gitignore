@@ -8,3 +8,5 @@ target/
 *_dump.txt
 *_preview.png
 src/main/resources/db.properties
+모터메이트_홈페이지_보고서_*.pdf
+make_report_pdf.py

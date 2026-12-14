@@ -17,3 +17,4 @@
         </div>
     </div>
 </header>
+<script src="${pageContext.request.contextPath}/assets/js/admin-edit.js?v=20261211"></script>
